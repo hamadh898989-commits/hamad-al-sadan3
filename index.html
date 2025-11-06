@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك أسئلة الكيمياء - المخاليط والعناصر والمركبات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #1a2a6c;
+            --secondary-blue: #2a4d8e;
+            --light-blue: #3a70b0;
+            --accent-gold: #ffcc00;
+            --accent-orange: #ff9900;
+            --success-green: #34a853;
+            --error-red: #ea4335;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue), var(--light-blue));
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* النجوم المتحركة */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* الفقاعات المتحركة */
+        .bubbles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.3) 70%);
+            border-radius: 50%;
+            animation: bubble-float 8s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        @keyframes bubble-float {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) scale(0.8);
+                opacity: 0.7;
+            }
+            25% { 
+                transform: translateY(-25vh) translateX(20px) scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-50vh) translateX(-15px) scale(1.1);
+                opacity: 0.8;
+            }
+            75% { 
+                transform: translateY(-75vh) translateX(10px) scale(0.9);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* شاشة البداية */
+        #start-screen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #a8d0ff;
+        }
+        
+        .lab-equipment {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .equipment {
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .equipment:nth-child(2) { animation-delay: 0.5s; }
+        .equipment:nth-child(3) { animation-delay: 1s; }
+        .equipment:nth-child(4) { animation-delay: 1.5s; }
+        .equipment:nth-child(5) { animation-delay: 2s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .info-card {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--primary-blue);
+        }
+        
+        .student-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            text-align: right;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(26, 42, 108, 0.6);
+        }
+        
+        .test-details {
+            background: #000;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--accent-gold);
+        }
+        
+        /* قسم الألغاز */
+        .puzzles-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .puzzles-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+        
+        .puzzles-btn {
+            background: linear-gradient(135deg, var(--accent-orange), #ff6600);
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .puzzles-btn:hover {
+            background: linear-gradient(135deg, #ff6600, #ff3300);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
+        }
+        
+        /* قسم فريق العمل */
+        .team-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .team-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .team-member {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .member-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+        
+        /* قسم الشروحات */
+        .tutorials-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .tutorials-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+        
+        .tutorials-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tutorial-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .tutorial-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .tutorial-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+        }
+        
+        .tutorial-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: white;
+        }
+        
+        .tutorial-description {
+            font-size: 1rem;
+            color: #a8d0ff;
+            margin-bottom: 15px;
+        }
+        
+        .tutorial-link {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tutorial-link:hover {
+            background: #ff3300;
+            transform: translateY(-2px);
+        }
+
+        /* شاشة الأسئلة */
+        #quiz-screen {
+            display: none;
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .student-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+        
+        .timer {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-gold);
+        }
+        
+        .question-counter {
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .question-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-5px);
+        }
+        
+        .option.selected {
+            background: rgba(26, 115, 232, 0.3);
+            border: 2px solid #1a73e8;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--accent-gold);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        /* رسالة تحذير */
+        .warning-message {
+            background: rgba(234, 67, 53, 0.2);
+            border: 1px solid #ea4335;
+            color: #ffcccc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        /* شاشة النتائج */
+        #results-screen {
+            display: none;
+        }
+        
+        .results-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .celebration {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        
+        .score {
+            font-size: 3.5rem;
+            margin: 20px 0;
+            color: var(--accent-gold);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .score-details {
+            font-size: 1.5rem;
+            margin: 10px 0;
+            color: #a8d0ff;
+        }
+        
+        .feedback-message {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        /* قسم التغذية الراجعة النهائية */
+        .final-feedback {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feedback-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-align: center;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 15px;
+        }
+        
+        .questions-review {
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .question-review {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid transparent;
+        }
+        
+        .question-review.correct {
+            border-left-color: var(--success-green);
+        }
+        
+        .question-review.incorrect {
+            border-left-color: var(--error-red);
+        }
+        
+        .review-question {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .review-answer {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .review-correct {
+            color: var(--success-green);
+            font-weight: bold;
+        }
+        
+        .review-explanation {
+            font-size: 1rem;
+            color: #a8d0ff;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            border-right: 3px solid var(--accent-gold);
+        }
+
+        /* شاشة الألغاز */
+        #puzzles-screen {
+            display: none;
+        }
+        
+        .puzzles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .puzzles-counter {
+            font-size: 1.2rem;
+        }
+        
+        .puzzle-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .puzzle-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        .puzzle-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .puzzle-option {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .puzzle-option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-5px);
+        }
+        
+        .puzzle-option.selected {
+            background: rgba(26, 115, 232, 0.3);
+            border: 2px solid #1a73e8;
+        }
+        
+        .puzzle-option.correct {
+            background: rgba(52, 168, 83, 0.3);
+            border: 2px solid #34a853;
+        }
+        
+        .puzzle-option.incorrect {
+            background: rgba(234, 67, 53, 0.3);
+            border: 2px solid #ea4335;
+        }
+        
+        .puzzle-feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            font-size: 1rem;
+        }
+        
+        .puzzle-feedback.correct {
+            background: rgba(52, 168, 83, 0.2);
+            border: 1px solid #34a853;
+            display: block;
+        }
+        
+        .puzzle-feedback.incorrect {
+            background: rgba(234, 67, 53, 0.2);
+            border: 1px solid #ea4335;
+            display: block;
+        }
+        
+        .puzzle-navigation {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- النجوم المتحركة -->
+    <div class="stars-container" id="stars-container"></div>
+    
+    <!-- الفقاعات المتحركة -->
+    <div class="bubbles-container" id="bubbles-container"></div>
+    
+    <div class="container">
+        <!-- شاشة البداية -->
+        <div id="start-screen">
+            <div class="header">
+                <h1><i class="fas fa-flask"></i> بنك أسئلة الكيمياء</h1>
+                <h2>المخاليط والعناصر والمركبات</h2>
+                
+                <div class="lab-equipment">
+                    <div class="equipment">🧪</div>
+                    <div class="equipment">🔬</div>
+                    <div class="equipment">⚗️</div>
+                    <div class="equipment">🌡️</div>
+                    <div class="equipment">💧</div>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <form class="student-form" id="student-form">
+                    <div class="form-group">
+                        <label for="student-name"><i class="fas fa-user"></i> اسم الطالب</label>
+                        <input type="text" id="student-name" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="student-section"><i class="fas fa-users"></i> الشعبة</label>
+                        <select id="student-section" required>
+                            <option value="">اختر الشعبة</option>
+                            <option value="1">الشعبة 1</option>
+                            <option value="2">الشعبة 2</option>
+                            <option value="3">الشعبة 3</option>
+                            <option value="4">الشعبة 4</option>
+                            <option value="5">الشعبة 5</option>
+                            <option value="6">الشعبة 6</option>
+                            <option value="7">الشعبة 7</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-play"></i> ابدأ الاختبار
+                    </button>
+                </form>
+                
+                <div class="test-details">
+                    <p><i class="fas fa-info-circle"></i> تفاصيل الاختبار:</p>
+                    <p><i class="fas fa-clock"></i> المدة: 40 دقيقة | <i class="fas fa-question-circle"></i> عدد الأسئلة: 50 سؤال</p>
+                    <p><i class="fas fa-exclamation-triangle"></i> يجب الإجابة على السؤال قبل الانتقال للسؤال التالي</p>
+                </div>
+            </div>
+            
+            <!-- قسم الألغاز -->
+            <div class="puzzles-section">
+                <h3 class="puzzles-title"><i class="fas fa-puzzle-piece"></i> ألغاز كيميائية</h3>
+                <p class="puzzles-subtitle">اختبر معلوماتك الكيميائية بطريقة ممتعة!</p>
+                <button class="puzzles-btn" id="puzzles-btn">
+                    <i class="fas fa-gamepad"></i> ابدأ حل الألغاز
+                </button>
+            </div>
+
+            <!-- قسم فريق العمل -->
+            <div class="team-section">
+                <h3 class="team-title"><i class="fas fa-users"></i> فريق العمل</h3>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-name">حمد السعدان</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">فهد الزهراني</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">تركي الفروان</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">حسين غداف</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">محمد السالم</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">سهيل القرني</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-name">عبدالملك السنيد</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الشروحات -->
+            <div class="tutorials-section">
+                <h3 class="tutorials-title"><i class="fas fa-video"></i> شروحات ودروس</h3>
+                <div class="tutorials-list">
+                    <div class="tutorial-item">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <div class="tutorial-title">شرح درس العناصر والمركبات</div>
+                        <div class="tutorial-description">
+                            شرح مفصل للعناصر والمركبات الكيميائية مع أمثلة عملية
+                        </div>
+                        <a href="https://youtu.be/zt5gXjXPNS0?si=W6ua7oMROWwRp8vy" class="tutorial-link" target="_blank">
+                            <i class="fab fa-youtube"></i> مشاهدة الشرح
+                        </a>
+                    </div>
+                    <div class="tutorial-item">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <div class="tutorial-title">المخاليط وطرق الفصل</div>
+                        <div class="tutorial-description">
+                            تعرف على أنواع المخاليط وطرق فصلها مع تجارب عملية
+                        </div>
+                        <a href="https://youtu.be/egm1P7UGLbA?si=CEgiNDNFCLI6IoMu" class="tutorial-link" target="_blank">
+                            <i class="fab fa-youtube"></i> مشاهدة الشرح
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- شاشة الألغاز -->
+        <div id="puzzles-screen">
+            <div class="puzzles-header">
+                <button class="nav-btn" id="puzzles-back-btn">العودة للرئيسية</button>
+                <div class="puzzles-counter" id="puzzles-counter">اللغز 1 من 5</div>
+            </div>
+            
+            <div class="puzzle-card">
+                <div class="puzzle-text" id="puzzle-text"></div>
+                
+                <div class="puzzle-options" id="puzzle-options"></div>
+                
+                <div class="puzzle-feedback" id="puzzle-feedback"></div>
+            </div>
+            
+            <div class="puzzle-navigation">
+                <button class="nav-btn" id="puzzle-next-btn">
+                    التالي
+                </button>
+            </div>
+        </div>
+        
+        <!-- شاشة الأسئلة -->
+        <div id="quiz-screen">
+            <div class="quiz-header">
+                <div class="student-info" id="student-info"></div>
+                <div class="timer" id="timer">40:00</div>
+                <div class="question-counter" id="question-counter">السؤال 1 من 50</div>
+            </div>
+            
+            <!-- شريط التقدم -->
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar" style="width: 2%"></div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-text" id="question-text"></div>
+                
+                <div class="options" id="options"></div>
+                
+                <!-- رسالة تحذير -->
+                <div class="warning-message" id="warning-message">
+                    <i class="fas fa-exclamation-circle"></i> يجب اختيار إجابة قبل الانتقال للسؤال التالي
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="nav-btn" id="prev-btn">
+                    السابق
+                </button>
+                <button class="nav-btn" id="next-btn">
+                    التالي
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="results-screen">
+            <div class="results-card">
+                <div class="celebration" id="celebration">🎉</div>
+                <h1>أحسنت!</h1>
+                <div class="score" id="final-score"></div>
+                <div class="score-details" id="score-details"></div>
+                <div class="feedback-message" id="feedback-message"></div>
+                <button class="btn" id="restart-btn">
+                    <i class="fas fa-redo"></i> إعادة الاختبار
+                </button>
+            </div>
+            
+            <!-- التغذية الراجعة النهائية -->
+            <div class="final-feedback">
+                <h3 class="feedback-title"><i class="fas fa-chart-bar"></i> التغذية الراجعة</h3>
+                <div class="questions-review" id="questions-review"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأسئلة الكاملة (50 سؤال)
+        const questions = [
+            {
+                question: "العنصر هو مادة:",
+                options: ["تتكون من نوع واحد من الذرات", "تتكون من أكثر من نوع من الذرات", "لا تحتوي على أي ذرات"],
+                correctAnswer: 0,
+                explanation: "لأن العنصر لا يمكن تجزئته كيميائيًا، ويتكوّن من نوع واحد فقط من الذرات مثل الأوكسجين أو الحديد"
+            },
+            {
+                question: "المركب هو مادة:",
+                options: ["لا يمكن تحليلها", "تتكون من اتحاد عنصرين أو أكثر", "تتكون من نوع واحد من الذرات"],
+                correctAnswer: 1,
+                explanation: "لأن المركب ينتج من اتحاد عنصرين أو أكثر بنسبة ثابتة، مثل الماء (H₂O)"
+            },
+            {
+                question: "المحلول هو:",
+                options: ["خليط متجانس من مادتين أو أكثر", "مادة نقية", "عنصر كيميائي"],
+                correctAnswer: 0,
+                explanation: "لأن المحلول يتكوّن من مذيب ومذاب يمتزجان بشكل متجانس لا يمكن تمييز مكوناتهما"
+            },
+            {
+                question: "النسبة المئوية للكتلة تُحسب من العلاقة:",
+                options: ["كتلة المذاب ÷ كتلة المحلول × 100", "كتلة المذيب ÷ كتلة المذاب × 100", "كتلة المحلول ÷ كتلة المذاب × 100"],
+                correctAnswer: 0,
+                explanation: "لأنها تعبر عن مقدار المذاب مقارنة بكتلة المحلول الكلية مضروبًا في 100 لإيجاد النسبة"
+            },
+            {
+                question: "وحدة قياس الكتلة في النظام الدولي هي:",
+                options: ["المتر", "الكيلوغرام", "اللتر"],
+                correctAnswer: 1,
+                explanation: "لأن الكيلوغرام هو الوحدة الأساسية المعتمدة عالميًا لقياس الكتلة"
+            },
+            {
+                question: "العنصر الذي يرمز له بالرمز (O) هو:",
+                options: ["الأوكسجين", "الهيدروجين", "النيتروجين"],
+                correctAnswer: 0,
+                explanation: "لأن الرمز (O) يُستخدم عالميًا للدلالة على عنصر الأوكسجين في الجدول الدوري"
+            },
+            {
+                question: "الماء يتكون من:",
+                options: ["عنصري الهيدروجين والأوكسجين", "عنصري الكربون والحديد", "عنصر واحد فقط"],
+                correctAnswer: 0,
+                explanation: "لأن الماء مركب كيميائي ناتج من اتحاد ذرتين من الهيدروجين مع ذرة واحدة من الأوكسجين"
+            },
+            {
+                question: "المخلوط الذي لا يمكن تمييز مكوناته بالعين يسمى:",
+                options: ["مخلوط غير متجانس", "مخلوط متجانس", "عنصر"],
+                correctAnswer: 1,
+                explanation: "لأن مكوناته تمتزج بانتظام مثل محلول السكر في الماء فلا يمكن تمييزها"
+            },
+            {
+                question: "جميع العناصر تتكون من:",
+                options: ["ذرات", "مركبات", "محاليل"],
+                correctAnswer: 0,
+                explanation: "لأن الذرة هي أصغر وحدة للمادة تحتفظ بخواص العنصر"
+            },
+            {
+                question: "العنصر الذي لا يمكن تقسيمه بطرق كيميائية هو:",
+                options: ["المركب", "العنصر", "المحلول"],
+                correctAnswer: 1,
+                explanation: "لأن العنصر مادة نقية لا يمكن تحليلها إلى مواد أبسط بالتفاعلات الكيميائية"
+            },
+            {
+                question: "يختلف المركب عن المخلوط في أن المركب:",
+                options: ["يمكن فصله بطرق فيزيائية", "له تركيب ثابت", "يحتفظ كل مكون بصفاته"],
+                correctAnswer: 1,
+                explanation: "لأن المركب يتكوّن من اتحاد عناصر بنسبة محددة وثابتة لا تتغير"
+            },
+            {
+                question: "عند إذابة السكر في الماء ينتج:",
+                options: ["محلول متجانس", "محلول غير متجانس", "مركب جديد"],
+                correctAnswer: 0,
+                explanation: "لأن مكونات المحلول تمتزج تمامًا ولا يمكن تمييزها بالعين"
+            },
+            {
+                question: "يطلق على المادة التي تذوب في مادة أخرى اسم:",
+                options: ["المذيب", "المذاب", "المحلول"],
+                correctAnswer: 1,
+                explanation: "لأن المذاب هو الجزء الذي يختفي داخل المذيب مكوّنًا المحلول"
+            },
+            {
+                question: "عند زيادة كمية المذاب في المحلول فإن تركيزه:",
+                options: ["يقل", "يزداد", "لا يتغير"],
+                correctAnswer: 1,
+                explanation: "لأن زيادة المذاب تعني زيادة النسبة بين المذاب والمذيب"
+            },
+            {
+                question: "السبب في ذوبان الملح في الماء هو:",
+                options: ["تشابه في القطبية بينهما", "اختلاف في الشحنة الكهربائية", "وجود روابط فلزية"],
+                correctAnswer: 0,
+                explanation: "لأن الماء والملح كلاهما مواد قطبية فتحدث تجاذبات كهربائية بينهما"
+            },
+            {
+                question: "يتشابه العنصر والمركب في أنهما:",
+                options: ["مواد نقية", "يمكن فصلهما بطرق فيزيائية", "يتغيران بسهولة"],
+                correctAnswer: 0,
+                explanation: "لأن كلًا منهما يتكوّن من مادة واحدة بتركيب محدد"
+            },
+            {
+                question: "يمكن وصف المحلول بأنه:",
+                options: ["خليط غير متجانس", "خليط متجانس", "مركب كيميائي"],
+                correctAnswer: 1,
+                explanation: "لأن مكوناته تمتزج بشكل موحد ولا يمكن تمييزها"
+            },
+            {
+                question: "ذوبان الشاي في الماء يُعد مثالًا على:",
+                options: ["تفاعل كيميائي", "محلول متجانس", "محلول غير متجانس"],
+                correctAnswer: 1,
+                explanation: "لأن عملية الذوبان لا تغير في التركيب الكيميائي للشاي"
+            },
+            {
+                question: "عند تبخر الماء من محلول الملح يبقى:",
+                options: ["الملح فقط", "الماء فقط", "مركب جديد"],
+                correctAnswer: 0,
+                explanation: "لأن التبخر يزيل المذيب (الماء) ويبقى المذاب (الملح)"
+            },
+            {
+                question: "المادة التي لا يمكن تجزئتها إلى مواد أبسط تُسمى:",
+                options: ["مركب", "عنصر", "محلول"],
+                correctAnswer: 1,
+                explanation: "لأن العنصر هو أبسط صورة للمادة ولا يمكن تحليله كيميائيًا"
+            },
+            {
+                question: "إذا كانت كتلة المذاب 20 جم وكتلة المحلول 200 جم، فإن النسبة المئوية للكتلة تساوي:",
+                options: ["10%", "20%", "5%"],
+                correctAnswer: 0,
+                explanation: "النسبة = (20 ÷ 200) × 100 = 10%"
+            },
+            {
+                question: "لتحديد ما إذا كانت المادة عنصرًا أم مركبًا يمكن استخدام:",
+                options: ["اختبار الذوبان", "التحليل الكيميائي", "التسخين فقط"],
+                correctAnswer: 1,
+                explanation: "لأن التحليل الكيميائي يوضح ما إذا كانت المادة تتجزأ إلى عناصر"
+            },
+            {
+                question: "عندما تتحد ذرتان من الهيدروجين مع ذرة من الأوكسجين يتكون:",
+                options: ["غاز الأوكسجين", "الماء", "بخار الهيدروجين"],
+                correctAnswer: 1,
+                explanation: "لأن اتحاد H₂ و O ينتج مركب الماء H₂O"
+            },
+            {
+                question: "إذا أذبت 5 جم من السكر في 95 جم من الماء فإن كتلة المحلول تساوي:",
+                options: ["100 جم", "90 جم", "105 جم"],
+                correctAnswer: 0,
+                explanation: "كتلة المحلول = المذاب + المذيب = 5 + 95 = 100 جم"
+            },
+            {
+                question: "يمكن فصل الرمل عن الماء بواسطة:",
+                options: ["الترشيح", "التقطير", "التبخر"],
+                correctAnswer: 0,
+                explanation: "لأن الرمل لا يذوب في الماء ويمكن إزالته باستخدام ورق ترشيح"
+            },
+            {
+                question: "لحساب النسبة المئوية للمركب نحتاج إلى:",
+                options: ["كتلة العنصر وكتلة المركب", "حجم العنصر فقط", "كتلة المذيب فقط"],
+                correctAnswer: 0,
+                explanation: "لأن النسبة تعتمد على مقارنة كتلة العنصر بكتلة المركب الكلية"
+            },
+            {
+                question: "عند تسخين مركب الماء ينتج:",
+                options: ["الهيدروجين والأوكسجين", "الكربون والنيتروجين", "بخار الماء"],
+                correctAnswer: 0,
+                explanation: "لأن التسخين يكسر الروابط بين عناصر المركب"
+            },
+            {
+                question: "لفصل الملح عن الماء يُستخدم:",
+                options: ["التبخر", "التقطير", "الترشيح"],
+                correctAnswer: 0,
+                explanation: "لأن التبخر يزيل الماء ويترك الملح المتبقي"
+            },
+            {
+                question: "يستخدم قانون النسبة المئوية للكتلة لحساب:",
+                options: ["نسبة العنصر في المركب", "حجم المادة", "درجة الغليان"],
+                correctAnswer: 0,
+                explanation: "لأنه يحدد مقدار العنصر داخل المركب من خلال الكتلة"
+            },
+            {
+                question: "عند إذابة كمية كبيرة من السكر في كمية قليلة من الماء نحصل على محلول:",
+                options: ["مركز", "مخفف", "مشبع"],
+                correctAnswer: 0,
+                explanation: "لأن تركيز المذاب مرتفع مقارنة بالمذيب"
+            },
+            {
+                question: "قارن بين العنصر والمركب من حيث عدد الذرات.",
+                options: ["العنصر نوع واحد، المركب نوعان أو أكثر", "كلاهما نوع واحد", "كلاهما نوعان مختلفان"],
+                correctAnswer: 0,
+                explanation: "لأن العنصر يتكوّن من ذرة واحدة بينما المركب من اتحاد عناصر متعددة"
+            },
+            {
+                question: "عند تحليل الماء كهربائيًا نحصل على:",
+                options: ["ذرات هيدروجين فقط", "غازي الهيدروجين والأوكسجين", "محلول جديد"],
+                correctAnswer: 1,
+                explanation: "لأن التحليل الكهربائي يفصل العناصر المكوّنة للماء"
+            },
+            {
+                question: "السبب في ثبات تركيب المركب هو:",
+                options: ["لأنه خليط متجانس", "لأن عناصره مرتبطة بنسب ثابتة", "لأن له لونًا ثابتًا"],
+                correctAnswer: 1,
+                explanation: "لأن المركب يتكوّن وفق قانون النسب الثابتة"
+            },
+            {
+                question: "عند مقارنة السكر والملح نجد أنهما:",
+                options: ["عنصران نقيان", "مركبان كيميائيان", "محاليل متجانسة"],
+                correctAnswer: 1,
+                explanation: "لأن كلاً منهما يتكوّن من أكثر من عنصر باتحاد كيميائي"
+            },
+            {
+                question: "يمكن التمييز بين المركب والمحلول من خلال:",
+                options: ["ثبات النسبة بين المكونات", "اللون فقط", "الشكل البلوري"],
+                correctAnswer: 0,
+                explanation: "لأن المركب له نسبة تركيب ثابتة بينما المحلول تختلف نسب مكوناته"
+            },
+            {
+                question: "تحليل ثاني أكسيد الكربون ينتج:",
+                options: ["كربون وأوكسجين", "هيدروجين وأوكسجين", "كربون وهيدروجين"],
+                correctAnswer: 0,
+                explanation: "لأن CO₂ يحتوي على عنصري الكربون والأوكسجين فقط"
+            },
+            {
+                question: "عند مزج الرمل والحديد يمكن فصلهما باستخدام:",
+                options: ["مغناطيس", "التقطير", "الترشيح"],
+                correctAnswer: 0,
+                explanation: "لأن الحديد ينجذب للمغناطيس بينما الرمل لا ينجذب"
+            },
+            {
+                question: "السبب في أن العناصر والمركبات مواد نقية هو:",
+                options: ["لثبات تركيبها", "لأنها خليط من مواد مختلفة", "لأنها تتغير بالحرارة"],
+                correctAnswer: 0,
+                explanation: "لأنها تمتلك تركيبًا محددًا لا يتغير من عينة لأخرى"
+            },
+            {
+                question: "اختر طريقة مناسبة لفصل الزيت عن الماء:",
+                options: ["الترشيح", "قمع الفصل", "التقطير"],
+                correctAnswer: 1,
+                explanation: "لأن الزيت والماء لا يمتزجان ويختلفان في الكثافة"
+            },
+            {
+                question: "يستنتج من قانون النسب الثابتة أن:",
+                options: ["كل مركب له تركيب متغير", "النسبة بين العناصر في المركب ثابتة دائمًا", "العناصر تتغير في كل مرة"],
+                correctAnswer: 1,
+                explanation: "لأن المركبات تتكوّن من نفس العناصر بنفس النسب دائمًا"
+            },
+            {
+                question: "لتقليل تركيز محلول ملحي يمكن:",
+                options: ["إضافة مزيد من المذيب", "تبخير الماء", "زيادة المذاب"],
+                correctAnswer: 0,
+                explanation: "لأن زيادة المذيب تخفف تركيز المحلول"
+            },
+            {
+                question: "أهمية دراسة العناصر والمركبات هي:",
+                options: ["لفهم التفاعلات الكيميائية", "لتغيير الألوان فقط", "لتزيين المعامل"],
+                correctAnswer: 0,
+                explanation: "لأنها أساس فهم تركيب المواد وسلوكها في الطبيعة"
+            },
+            {
+                question: "قيّم العبارة: \"الماء عنصر كيميائي\"",
+                options: ["صحيحة", "خاطئة", "صحيحة جزئيًا"],
+                correctAnswer: 1,
+                explanation: "لأن الماء مركب يتكوّن من عنصرين مختلفين هما الهيدروجين والأوكسجين"
+            },
+            {
+                question: "تدل تجربة ذوبان السكر في الماء على أن:",
+                options: ["السكر تغير كيميائيًا", "السكر ذاب فيزيائيًا دون تغيير", "تكوّن مركب جديد"],
+                correctAnswer: 1,
+                explanation: "لأن الذوبان عملية فيزيائية لا تنتج مادة جديدة"
+            },
+            {
+                question: "لتكوين مركب جديد يجب أن:",
+                options: ["تتفاعل عناصر بنسب ثابتة", "تخلط عناصر دون تفاعل", "تسخن فقط"],
+                correctAnswer: 0,
+                explanation: "لأن التفاعل الكيميائي ينتج مركبًا بنسبة ثابتة من العناصر"
+            },
+            {
+                question: "عند زيادة المذاب حتى لا يذوب أكثر يصبح المحلول:",
+                options: ["مركز", "مشبع", "مخفف"],
+                correctAnswer: 1,
+                explanation: "لأن المحلول المشبع لا يمكنه إذابة المزيد من المذاب"
+            },
+            {
+                question: "أهمية قانون النسبة المئوية أنه:",
+                options: ["يحدد كتلة العنصر في المركب", "يحدد اللون", "يقيس درجة الحرارة"],
+                correctAnswer: 0,
+                explanation: "لأنه يستخدم لمعرفة النسب الدقيقة للعناصر في المركبات"
+            },
+            {
+                question: "عند تبريد المحلول المشبع ينتج:",
+                options: ["زيادة الذوبان", "ترسب المذاب الزائد", "اختفاء المذاب"],
+                correctAnswer: 1,
+                explanation: "لأن انخفاض درجة الحرارة يقلل من الذوبان فيترسب المذاب"
+            },
+            {
+                question: "السبب في اعتبار الماء مذيبًا عامًّا هو:",
+                options: ["لأنه عديم اللون", "لأنه يذيب مواد كثيرة", "لأنه مركب نقي"],
+                correctAnswer: 1,
+                explanation: "لأن قطبية جزيئاته تجعله قادرًا على إذابة معظم المواد"
+            },
+            {
+                question: "تُعد النسبة المئوية للكتلة مفيدة لأنها:",
+                options: ["تساعد على تحديد تركيب المركبات بدقة", "تستخدم فقط في الفيزياء", "لا علاقة لها بالكيمياء"],
+                correctAnswer: 0,
+                explanation: "لأنها أداة دقيقة لمعرفة كمية كل عنصر في المركبات المختلفة"
+            }
+        ];
+
+        // بيانات الألغاز الكيميائية
+        const puzzles = [
+            {
+                question: "أنا عنصر غازي، خفيف جدًا، أستخدم في البالونات والطيران. ما اسمي؟",
+                options: ["الأكسجين", "الهيدروجين", "الهيليوم"],
+                correctAnswer: 1,
+                explanation: "الهيدروجين هو أخف العناصر ويستخدم في المناطيد والبالونات"
+            },
+            {
+                question: "مركب مائي معروف، صيغته H₂O --- ما اسمه الشائع؟",
+                options: ["الماء", "الكحول", "حمض الكبريتيك"],
+                correctAnswer: 0,
+                explanation: "الماء هو المركب الأكثر شيوعًا وصيغته الكيميائية H₂O"
+            },
+            {
+                question: "أنا معدن لامع يُستخدم في صنع المجوهرات والساعات، رمزي Au. من أنا؟",
+                options: ["الفضة", "الذهب", "النحاس"],
+                correctAnswer: 1,
+                explanation: "الذهب معدن ثمين رمزه الكيميائي Au ويستخدم في المجوهرات"
+            },
+            {
+                question: "غاز عديم اللون والرائحة يُستخدم في المصابيح النيونية. ما اسمي؟",
+                options: ["النيون", "الهيدروجين", "الأكسجين"],
+                correctAnswer: 0,
+                explanation: "النيون غاز نبيل يستخدم في الإضاءة والإعلانات"
+            },
+            {
+                question: "مركب يتكون من صوديوم وكلور --- يُستخدم في الطعام.",
+                options: ["ملح الطعام", "السكر", "الخل"],
+                correctAnswer: 0,
+                explanation: "ملح الطعام هو كلوريد الصوديوم (NaCl)"
+            }
+        ];
+
+        // متغيرات التطبيق
+        let currentQuestion = 0;
+        let currentPuzzle = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let puzzleAnswers = new Array(puzzles.length).fill(null);
+        let timer;
+        let timeLeft = 40 * 60;
+        let studentName = "";
+        let studentSection = "";
+
+        // دالة لإنشاء النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('stars-container');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // دالة لإنشاء الفقاعات
+        function createBubbles() {
+            const bubblesContainer = document.getElementById('bubbles-container');
+            for (let i = 0; i < 20; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 30 + 10;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.top = `${Math.random() * 100}%`;
+                bubble.style.animationDelay = `${Math.random() * 8}s`;
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        // دالة لعرض السؤال الحالي
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('question-counter').textContent = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestion] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateNavigationButtons();
+        }
+
+        // دالة لتحديد خيار
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            displayQuestion();
+        }
+
+        // دالة لتحديث أزرار التنقل
+        function updateNavigationButtons() {
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            
+            // إخفاء رسالة التحذير
+            document.getElementById('warning-message').style.display = 'none';
+            
+            if (currentQuestion === questions.length - 1) {
+                document.getElementById('next-btn').textContent = 'إنهاء الاختبار';
+            } else {
+                document.getElementById('next-btn').textContent = 'التالي';
+            }
+        }
+
+        // دالة لعرض اللغز الحالي
+        function displayPuzzle() {
+            const puzzle = puzzles[currentPuzzle];
+            document.getElementById('puzzle-text').textContent = puzzle.question;
+            document.getElementById('puzzles-counter').textContent = `اللغز ${currentPuzzle + 1} من ${puzzles.length}`;
+            
+            const optionsContainer = document.getElementById('puzzle-options');
+            optionsContainer.innerHTML = '';
+            
+            puzzle.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'puzzle-option';
+                if (puzzleAnswers[currentPuzzle] === index) {
+                    optionElement.classList.add('selected');
+                }
+                optionElement.textContent = option;
+                optionElement.addEventListener('click', () => selectPuzzleOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            document.getElementById('puzzle-feedback').style.display = 'none';
+        }
+
+        // دالة لتحديد خيار اللغز
+        function selectPuzzleOption(index) {
+            puzzleAnswers[currentPuzzle] = index;
+            const puzzle = puzzles[currentPuzzle];
+            const feedback = document.getElementById('puzzle-feedback');
+            
+            // إظهار الإجابة الصحيحة والخاطئة مباشرة
+            const options = document.querySelectorAll('.puzzle-option');
+            options.forEach((opt, i) => {
+                if (i === puzzle.correctAnswer) {
+                    opt.classList.add('correct');
+                } else if (i === index && i !== puzzle.correctAnswer) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            if (index === puzzle.correctAnswer) {
+                feedback.textContent = `إجابة صحيحة! ${puzzle.explanation}`;
+                feedback.className = 'puzzle-feedback correct';
+            } else {
+                feedback.textContent = `إجابة خاطئة! ${puzzle.explanation}`;
+                feedback.className = 'puzzle-feedback incorrect';
+            }
+            
+            feedback.style.display = 'block';
+        }
+
+        // دالة بدء المؤقت
+        function startTimer() {
+            timer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        // دالة إنهاء الاختبار
+        function finishQuiz() {
+            clearInterval(timer);
+            
+            let correctCount = 0;
+            questions.forEach((question, index) => {
+                if (userAnswers[index] === question.correctAnswer) {
+                    correctCount++;
+                }
+            });
+            
+            const score = Math.round((correctCount / questions.length) * 100);
+            
+            document.getElementById('final-score').textContent = `${score}%`;
+            document.getElementById('score-details').textContent = `إجابات صحيحة: ${correctCount} من ${questions.length}`;
+            
+            let feedbackMessage = "";
+            if (score >= 90) {
+                feedbackMessage = "ممتاز! لديك معرفة قوية في الكيمياء.";
+                document.getElementById('celebration').textContent = "🏆";
+            } else if (score >= 70) {
+                feedbackMessage = "جيد جدًا! لديك فهم جيد للمفاهيم الأساسية.";
+                document.getElementById('celebration').textContent = "🎉";
+            } else if (score >= 50) {
+                feedbackMessage = "مقبول! تحتاج إلى مراجعة بعض المفاهيم.";
+                document.getElementById('celebration').textContent = "👍";
+            } else {
+                feedbackMessage = "يحتاج إلى تحسين! راجع دروس الكيمياء مرة أخرى.";
+                document.getElementById('celebration').textContent = "📚";
+            }
+            
+            document.getElementById('feedback-message').textContent = feedbackMessage;
+            
+            // عرض التغذية الراجعة النهائية
+            const questionsReview = document.getElementById('questions-review');
+            questionsReview.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const reviewElement = document.createElement('div');
+                reviewElement.className = 'question-review';
+                
+                if (userAnswers[index] === question.correctAnswer) {
+                    reviewElement.classList.add('correct');
+                } else {
+                    reviewElement.classList.add('incorrect');
+                }
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'review-question';
+                questionText.textContent = `${index + 1}. ${question.question}`;
+                reviewElement.appendChild(questionText);
+                
+                const userAnswer = document.createElement('div');
+                userAnswer.className = 'review-answer';
+                userAnswer.textContent = `إجابتك: ${userAnswers[index] !== null ? question.options[userAnswers[index]] : 'لم تجب'}`;
+                reviewElement.appendChild(userAnswer);
+                
+                const correctAnswer = document.createElement('div');
+                correctAnswer.className = 'review-answer review-correct';
+                correctAnswer.textContent = `الإجابة الصحيحة: ${question.options[question.correctAnswer]}`;
+                reviewElement.appendChild(correctAnswer);
+                
+                const explanation = document.createElement('div');
+                explanation.className = 'review-explanation';
+                explanation.textContent = question.explanation;
+                reviewElement.appendChild(explanation);
+                
+                questionsReview.appendChild(reviewElement);
+            });
+            
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('results-screen').style.display = 'block';
+        }
+
+        // تهيئة التطبيق
+        function init() {
+            createStars();
+            createBubbles();
+            
+            // أحداث الاختبار الرئيسي
+            document.getElementById('student-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                studentName = document.getElementById('student-name').value;
+                studentSection = document.getElementById('student-section').value;
+                
+                if (!studentName || !studentSection) {
+                    alert('يرجى ملء جميع الحقول المطلوبة.');
+                    return;
+                }
+                
+                document.getElementById('student-info').textContent = `${studentName} - الشعبة ${studentSection}`;
+                
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('quiz-screen').style.display = 'block';
+                
+                displayQuestion();
+                startTimer();
+            });
+
+            // أحداث الألغاز
+            document.getElementById('puzzles-btn').addEventListener('click', function() {
+                document.getElementById('start-screen').style.display = 'none';
+                document.getElementById('puzzles-screen').style.display = 'block';
+                displayPuzzle();
+            });
+
+            document.getElementById('puzzles-back-btn').addEventListener('click', function() {
+                document.getElementById('puzzles-screen').style.display = 'none';
+                document.getElementById('start-screen').style.display = 'block';
+            });
+
+            document.getElementById('puzzle-next-btn').addEventListener('click', function() {
+                if (currentPuzzle < puzzles.length - 1) {
+                    currentPuzzle++;
+                    displayPuzzle();
+                } else {
+                    // إذا انتهت الألغاز، العودة للشاشة الرئيسية
+                    document.getElementById('puzzles-screen').style.display = 'none';
+                    document.getElementById('start-screen').style.display = 'block';
+                    currentPuzzle = 0; // إعادة تعيين للألغاز
+                }
+            });
+
+            // أحداث التنقل في الاختبار
+            document.getElementById('prev-btn').addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    displayQuestion();
+                }
+            });
+
+            document.getElementById('next-btn').addEventListener('click', function() {
+                // التحقق من وجود إجابة
+                if (userAnswers[currentQuestion] === null) {
+                    document.getElementById('warning-message').style.display = 'block';
+                    return;
+                }
+                
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    displayQuestion();
+                } else {
+                    finishQuiz();
+                }
+            });
+
+            // إعادة الاختبار
+            document.getElementById('restart-btn').addEventListener('click', function() {
+                currentQuestion = 0;
+                userAnswers = new Array(questions.length).fill(null);
+                timeLeft = 40 * 60;
+                document.getElementById('timer').textContent = '40:00';
+                
+                document.getElementById('results-screen').style.display = 'none';
+                document.getElementById('start-screen').style.display = 'block';
+            });
+        }
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
